@@ -4,8 +4,10 @@ A port of [Timofffee's Playdate bunnymark](https://github.com/Timofffee/bunnymar
 itself raylib's `textures_bunnymark` by Ramon Santamaria. Bunnies bounce around a
 box; you keep adding them and watch the frame rate drop.
 
-The Thumby Color is an RP2350A (520 KB of RAM, 16 MB of flash) with a 128x128 GC9107 display on
-SPI. The RP2350 has two kinds of core on the one chip, two Cortex-M33 and two Hazard3 RISC-V, and
+The Thumby Color is an RP2350A (520 KB of RAM, 16 MB of flash) with a 128x128 display on SPI:
+a GC9107 on the first units, an ST7735S on later ones. Both revisions of the device work: the
+sketch reads the display's ID at start, as TinyCircuits' own firmware does, and sets up whichever
+it finds. The RP2350 has two kinds of core on the one chip, two Cortex-M33 and two Hazard3 RISC-V, and
 starts whichever the program is built for, so the same sketch is released twice:
 
 | File | Built for |
@@ -51,7 +53,7 @@ shake while a button that adds bunnies is held.
 
 Each frame: every bunny moves (12.4 fixed point), the frame in RAM is cleared and every bunny
 written into it, then the frame goes to the display over SPI at 75 MHz (`spi_write_blocking`, its
-own small GC9107 driver). The frame rate is how many of those fit in a second.
+own small display driver, GC9107 or ST7735S). The frame rate is how many of those fit in a second.
 
 The frame's depth is the one setting to switch, while it runs:
 
